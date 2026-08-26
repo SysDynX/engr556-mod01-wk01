@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sterman (1994) — Learning in and about Complex Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f5f3;
+    --ink:#1b2430;
+    --ink-soft:#48586a;
+    --rule:#d5dad6;
+    --loop:#0d7d6f;          /* teal — learning loops */
+    --loop-tint:#e3f0ed;
+    --barrier:#b0492b;       /* rust — impediments */
+    --barrier-tint:#f3e5df;
+    --panel-bg:#ffffff;
+    --shadow:0 1px 2px rgba(27,36,48,.06),0 6px 22px rgba(27,36,48,.07);
+    --maxw:720px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:19px;
+    line-height:1.62;
+    padding:0 20px 120px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto}
+
+  /* ---- Header ---- */
+  header{padding:64px 0 34px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+  .eyebrow{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--loop);display:flex;align-items:center;gap:10px;margin-bottom:20px;
+  }
+  .loopmark{width:26px;height:26px;flex:none}
+  .loopmark circle{fill:none;stroke:var(--loop);stroke-width:2}
+  .loopmark path{fill:var(--loop)}
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;font-size:clamp(29px,5.6vw,44px);line-height:1.08;
+    letter-spacing:-.02em;margin:0 0 14px;
+  }
+  .byline{color:var(--ink-soft);font-size:17px;margin:0 0 4px}
+  .byline b{color:var(--ink);font-weight:600}
+  .cite{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft)}
+
+  .howto{
+    font-family:"Space Grotesk",sans-serif;font-size:14px;line-height:1.5;
+    background:var(--loop-tint);color:var(--ink);
+    border-radius:10px;padding:14px 16px;margin:26px 0 0;
+    display:flex;gap:11px;align-items:flex-start;
+  }
+  .howto svg{flex:none;margin-top:2px}
+
+  /* ---- Sections ---- */
+  section{margin-top:44px}
+  h2{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;font-size:23px;letter-spacing:-.01em;margin:0 0 4px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .num{
+    font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;
+    color:var(--loop);flex:none;
+  }
+  h2.bar .num{color:var(--barrier)}
+  .lede{color:var(--ink-soft);font-size:16px;margin:2px 0 18px;font-style:italic}
+  p{margin:0 0 17px}
+
+  /* ---- Clickable terms ---- */
+  .t{
+    color:var(--ink);
+    text-decoration:underline;
+    text-decoration-color:var(--loop);
+    text-decoration-thickness:1.5px;
+    text-underline-offset:3px;
+    cursor:pointer;
+    transition:background .15s,color .15s;
+    border-radius:3px;
+  }
+  .t:hover{background:var(--loop-tint)}
+  .t.bar{text-decoration-color:var(--barrier)}
+  .t.bar:hover{background:var(--barrier-tint)}
+  .t.open{background:var(--loop-tint)}
+  .t.bar.open{background:var(--barrier-tint)}
+  .t::after{
+    content:"";display:inline-block;width:0;height:0;margin-left:3px;
+    border-left:3.5px solid transparent;border-right:3.5px solid transparent;
+    border-top:4.5px solid var(--loop);vertical-align:middle;
+    transform:translateY(-1px);transition:transform .18s;
+  }
+  .t.bar::after{border-top-color:var(--barrier)}
+  .t.open::after{transform:translateY(-1px) rotate(180deg)}
+
+  /* ---- Definition panels ---- */
+  .panel{
+    display:block;
+    background:var(--panel-bg);
+    border-left:3px solid var(--loop);
+    border-radius:0 8px 8px 0;
+    box-shadow:var(--shadow);
+    padding:13px 17px 14px;
+    margin:11px 0 15px;
+    font-size:16.5px;line-height:1.55;
+    animation:pop .2s ease;
+  }
+  .panel.bar{border-left-color:var(--barrier)}
+  .panel .plabel{
+    font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--loop);
+    display:block;margin-bottom:5px;
+  }
+  .panel.bar .plabel{color:var(--barrier)}
+  .panel p{margin:0 0 10px}
+  .panel p:last-child{margin-bottom:0}
+  /* depth insets */
+  .panel[data-depth="2"]{margin-left:16px;background:#fcfcfb}
+  .panel[data-depth="3"]{margin-left:30px;background:#faf9f7}
+  .panel[data-depth="4"]{margin-left:42px;background:#f7f6f4}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .panel{animation:none}
+    .t::after{transition:none}
+  }
+
+  /* ---- Takeaways ---- */
+  .takeaways{list-style:none;padding:0;margin:6px 0 0}
+  .takeaways li{
+    padding:13px 0 13px 34px;border-top:1px solid var(--rule);position:relative;
+    font-size:17.5px;
+  }
+  .takeaways li:last-child{border-bottom:1px solid var(--rule)}
+  .takeaways li::before{
+    content:counter(tk,decimal-leading-zero);counter-increment:tk;
+    position:absolute;left:0;top:15px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--loop);font-weight:500;
+  }
+  .takeaways{counter-reset:tk}
+
+  footer{
+    margin-top:52px;padding-top:22px;border-top:1px solid var(--rule);
+    font-size:14px;color:var(--ink-soft);font-family:"Space Grotesk",sans-serif;line-height:1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">
+      <svg class="loopmark" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="9"/>
+        <path d="M13 1 l5 5 -5 3 z"/>
+      </svg>
+      System Dynamics I · Reading Guide
+    </div>
+    <h1>Learning in and about Complex Systems</h1>
+    <p class="byline"><b>John D. Sterman</b> — a working summary for graduate study</p>
+    <p class="cite">System Dynamics Review 10(2–3), 1994, pp. 291–330</p>
+
+    <div class="howto">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="8" stroke="#0d7d6f" stroke-width="1.5"/>
+        <path d="M9 5v.5M9 8v5" stroke="#0d7d6f" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>Tap any <span style="text-decoration:underline;text-decoration-color:var(--loop);text-underline-offset:2px">underlined term</span> to open its definition. Definitions contain their own linked terms — open those to go a level deeper. Tap again to close.</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">§</span> The core argument</h2>
+    <p class="lede">Systems thinking is worth wanting; the hard part is explaining why we're so bad at it.</p>
+    <p>
+      Sterman opens with the familiar call for <span class="t" data-def="systems-thinking">systems thinking</span> — the plea, echoed since Henry Adams, that we learn to see the world as an interconnected whole — and then quietly refuses to treat it as a slogan. The real question, he argues, is a mechanical one: how do people actually <em>learn</em> in and about complex dynamic systems, and why does that learning so often fail? His answer is that
+      <span class="t" data-def="learning-feedback">learning is itself a feedback process</span>,
+      and that in the world of social action nearly every link in that process can be weakened or cut. The paper is essentially a catalogue of those failures followed by a prescription. The prescription is the field's thesis in one line: because the feedback we get from the real world is too slow, noisy, and ambiguous to teach us, we need
+      <span class="t" data-def="virtual-worlds">virtual worlds</span> and
+      <span class="t" data-def="simulation">formal simulation</span> to close the loop reliably.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">§</span> Learning as a feedback process</h2>
+    <p class="lede">Two loops, not one — and the second is where the interesting change happens.</p>
+    <p>
+      In the simplest picture, we make decisions, the real world responds, information comes back, and we adjust — a classic negative feedback loop steering the system toward our goals, like nudging a car back into its lane. But this hides where decisions come from. Decisions are produced by
+      <span class="t" data-def="decision-rules">decision rules and strategy</span>, which are in turn shaped by our
+      <span class="t" data-def="mental-models">mental models</span> of how the world works. That layering gives two qualitatively different kinds of learning. When feedback only adjusts our decisions <em>within</em> our existing worldview, we get
+      <span class="t" data-def="single-loop">single-loop learning</span>; when it forces the worldview itself to change, we get
+      <span class="t" data-def="double-loop">double-loop learning</span>. Developing systems thinking, in Sterman's framing, just <em>is</em> double-loop learning — trading a narrow, short-term, event-based view for a broad, long-term, dynamic one, and redesigning policies accordingly.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="bar"><span class="num">✕</span> The barriers to learning</h2>
+    <p class="lede">The heart of the paper: for learning to work, every link in the loop must work — and each one fails in a characteristic way.</p>
+    <p>
+      Sterman's central move is to walk the learning loop link by link and show how each is sabotaged. The impediments fall into three broad families: features of the systems themselves, features of our culture and group process, and hard limits on individual cognition. The most important — and most examinable — are these.
+    </p>
+    <p>
+      First and most structural is
+      <span class="t bar" data-def="dynamic-complexity">dynamic complexity</span>: the systems we live in are multi-loop, nonlinear, and full of delays, so cause and effect are distant in time and space and controlled experiments are usually impossible. Layered on top is the fact that we work from
+      <span class="t bar" data-def="limited-info">limited and filtered information</span> — we never see the real state of the system, only sampled, delayed, biased measurements we ourselves designed. Even when we do get feedback, it is riddled with
+      <span class="t bar" data-def="ambiguity">confounding variables and ambiguity</span>, so the same data support many rival stories.
+    </p>
+    <p>
+      Put a person inside such a system and the result is what Sterman made his name studying:
+      <span class="t bar" data-def="mpf">misperceptions of feedback</span>. Across a battery of experiments — most famously the
+      <span class="t bar" data-def="beer-game">Beer Distribution Game</span> — capable subjects generate large, costly oscillations even when the environment is stable, then blame the swings on outside forces. Two deeper cognitive limits explain the pattern. Our
+      <span class="t bar" data-def="cognitive-maps">cognitive maps</span> of causal structure are drastically too simple, and even given a correct map we
+      <span class="t bar" data-def="inferences">cannot mentally simulate its dynamics</span>. Both are consequences of
+      <span class="t" data-def="bounded-rationality">bounded rationality</span>.
+    </p>
+    <p>
+      Compounding the cognitive limits are failures of method and of groups. People are poor intuitive scientists, prone to
+      <span class="t bar" data-def="unscientific">unscientific reasoning and confirmation-seeking</span> rather than genuine testing. And even a room full of clear individual thinkers can be defeated by
+      <span class="t bar" data-def="defensive">defensive routines and groupthink</span> — the social machinery that keeps mental models hidden and undiscussable. Finally, decisions that survive all of this may still be undone by
+      <span class="t bar" data-def="implementation">implementation failure</span> when the organization distorts them on the way to action.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="bar"><span class="num">✕</span> Why experience alone won't save us</h2>
+    <p class="lede">The tidy counterargument — "people just learn by doing" — and why Sterman thinks it fails for the systems that matter.</p>
+    <p>
+      A natural objection is that we don't need good models because
+      <span class="t bar" data-def="evolution">evolution and trial-and-error</span> will drive us toward good behavior anyway — the way a child masters a bicycle without solving its equations of motion. Sterman grants the bicycle and then sets it against learning to invest in
+      <span class="t bar" data-def="real-estate">real estate</span>. The contrast is the paper's most quoted teaching device: the bicycle offers fast, clear, unchanging feedback, so evolution works beautifully; real estate offers slow, noisy, coevolving feedback, so the same evolutionary logic fails — and can even select <em>for</em> the speculators who destabilize the market. Experience is a good teacher only when the conditions for learning happen to be good, and in dynamically complex systems they rarely are.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">§</span> The prescription: virtual worlds and simulation</h2>
+    <p class="lede">If the real-world loop is broken, build a faster, cleaner one alongside it.</p>
+    <p>
+      Since the learning feedback through the real world is too slow and too corrupted to rely on, Sterman's remedy is to add a second loop through a
+      <span class="t" data-def="virtual-worlds">virtual world</span> — a formal model or microworld where time is compressed, experiments are controlled, and catastrophe is survivable. But a virtual world is not automatically enough: it enables good experiments without requiring them, so
+      <span class="t bar" data-def="pitfalls">the same defensive routines and sloppy method</span> can reappear inside the simulator. That is why he insists that
+      <span class="t" data-def="simulation">simulation is essential</span> rather than optional, and why the most effective learning happens when the decision-makers help
+      <span class="t" data-def="group-modeling">build the model themselves</span>. Eliciting and mapping mental models is necessary but never sufficient; only formal simulation can test whether those maps actually produce the behavior we see.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">§</span> Why this reading anchors the course</h2>
+    <p class="lede">What to carry into every later lecture.</p>
+    <ul class="takeaways">
+      <li>The methodological case for system dynamics: mental simulation is not just imperfect but <em>systematically</em> wrong, so formal models aren't a luxury — they're the only reliable test of a dynamic hypothesis.</li>
+      <li>"Structure drives behavior" cuts against blaming people. When behavior looks pathological, look first at the feedback structure, not the personalities (the fundamental attribution error in disguise).</li>
+      <li>Misperceptions of feedback — ignoring the supply line, delays, stocks and flows, and nonlinearity — is the phenomenon most of the Beer Game and follow-on experiments are built to expose.</li>
+      <li>Double-loop learning is the goal, and it requires making mental models explicit, testable, and open to challenge — which is why group model building and simulation go together.</li>
+      <li>The bicycle-vs-real-estate contrast is a reusable diagnostic: when someone claims "experience will handle it," ask whether the feedback is fast, clear, and stable enough for that to be true.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Interactive reading guide generated from Sterman, J. D. (1994), “Learning in and about complex systems,” <i>System Dynamics Review</i> 10(2–3): 291–330. Summary and definitions are paraphrase for study use; consult the original for quotation.
+  </footer>
+
+</div>
+
+<script>
+/* ---------------- Definition content ----------------
+   Each entry: { label, kind: 'loop'|'bar', html }
+   html may itself contain <span class="t" ...> or <span class="t bar" ...> terms. */
+const DEFS = {
+  "systems-thinking":{label:"Concept",kind:"loop",html:`
+    <p>The ability to see the world as a complex, interconnected system — "you can't just do one thing" — and to act with the long-term health of the whole in mind. Sterman treats it not as a worldview to be preached but as a <span class="t" data-def="double-loop">double-loop learning</span> outcome that has to be actively produced against real obstacles.</p>`},
+
+  "learning-feedback":{label:"Framework",kind:"loop",html:`
+    <p>All learning depends on feedback: we act, the <span class="t" data-def="real-world">real world</span> changes, <span class="t" data-def="info-feedback">information comes back</span>, and we revise both our decisions and our <span class="t" data-def="mental-models">mental models</span> to close the gap with our goals. The whole paper asks what happens when the links in this loop are weakened or severed.</p>`},
+
+  "real-world":{label:"Loop element",kind:"loop",html:`
+    <p>The actual system being managed. Its trouble for learning is summarized by four features: unknown structure, <span class="t bar" data-def="dynamic-complexity">dynamic complexity</span>, time delays, and the inability to run controlled experiments.</p>`},
+
+  "info-feedback":{label:"Loop element",kind:"loop",html:`
+    <p>The information we receive back about the system's state. It is never complete or clean — it arrives with selective perception, missing channels, delay, bias, distortion, and <span class="t bar" data-def="ambiguity">ambiguity</span>.</p>`},
+
+  "decision-rules":{label:"Loop element",kind:"loop",html:`
+    <p>Decisions aren't made from raw information; they're the output of relatively stable decision rules, strategies, and organizational structures. Because rules persist, changing behavior often means changing the rule — and changing the rule usually means changing the <span class="t" data-def="mental-models">mental model</span> behind it.</p>`},
+
+  "mental-models":{label:"Central concept",kind:"loop",html:`
+    <p>Our internal, largely implicit maps of how a system works: what's connected to what, where the boundary is, and what time horizon matters. Sterman stresses they are <em>active and mostly invisible</em> — like the illusory contours of a Kanizsa triangle, we construct reality without noticing we're doing it. Because they are usually too narrow and <span class="t" data-def="bounded-rationality">bounded</span>, surfacing and testing them is the crux of real learning.</p>`},
+
+  "single-loop":{label:"Argyris (1985)",kind:"loop",html:`
+    <p>Learning that improves our decisions <em>without</em> altering the <span class="t" data-def="mental-models">mental model</span> behind them. We get better at reaching our current goals inside our current worldview — but the boundary, the causal structure, and the values stay fixed. Useful, but it can't produce a genuinely new way of seeing.</p>`},
+
+  "double-loop":{label:"Argyris (1985)",kind:"loop",html:`
+    <p>Learning in which feedback feeds all the way back to <em>revise the mental model itself</em> — new goals, new boundaries, new <span class="t" data-def="decision-rules">decision rules</span>, not just new decisions. Sterman's supply-chain example (a team that "saw" only order fulfillment and was blind to suppliers and customers) shows the reframing that double-loop learning requires. This is the kind of learning most of the barriers block.</p>`},
+
+  /* ---- Barriers ---- */
+  "dynamic-complexity":{label:"Barrier · the system",kind:"bar",html:`
+    <p>The property that makes systems hard to learn from even when everything else goes right. Real systems are multi-loop, multi-state, and nonlinear, containing many <span class="t" data-def="stocks-flows">stocks</span>, <span class="t bar" data-def="time-delays">time delays</span>, and both intended and unintended feedback. Effects are distant from their causes in time and space, so each trip around the learning loop is slow and teaches little.</p>`},
+
+  "time-delays":{label:"Feature of complexity",kind:"bar",html:`
+    <p>Gaps between an action and its effect. Delays do two damaging things: they reduce how often you can cycle the learning loop, and — added to a negative feedback loop — they induce oscillation, because you keep correcting after enough correction has already been applied. Stop-and-go traffic, commodity cycles, and real-estate booms and busts are all delay-driven.</p>`},
+
+  "stocks-flows":{label:"Core SD concept",kind:"loop",html:`
+    <p>Stocks are accumulations (inventory, the supply line of unfilled orders, a population); flows are the rates that fill and drain them. A signature misperception is treating a system as if it had no stocks — ordering to close a gap while ignoring the orders already in the pipeline. Understanding stock-and-flow structure is one of the skills people most reliably lack.</p>`},
+
+  "limited-info":{label:"Barrier · information",kind:"bar",html:`
+    <p>We experience the system through filters. Nobody knows the true current sales rate or order backlog; we get sampled, averaged, delayed estimates, and measurement itself is an act of <em>selection</em>. Worse, the metrics are ours: how we define "GDP" or "research" quietly decides what we can even perceive, which then constrains how our <span class="t" data-def="mental-models">mental models</span> can change.</p>`},
+
+  "ambiguity":{label:"Barrier · information",kind:"bar",html:`
+    <p>Because changes we cause are tangled with countless other changes, outcome feedback rarely points cleanly at a cause. This "identification problem" afflicts both the qualitative realm (language supports many readings) and the quantitative one (the same data fit wildly different models — Sterman cites econometrics' struggle to identify a system from its behavior alone).</p>`},
+
+  "mpf":{label:"Barrier · Sterman's key finding",kind:"bar",html:`
+    <p>The systematic gap between how feedback systems actually behave and how people think they behave. People adopt an event-based, <span class="t bar" data-def="open-loop">open-loop</span> view of cause and effect: they ignore feedback, miss delays, don't grasp <span class="t" data-def="stocks-flows">stocks and flows</span>, and overlook nonlinearity. The result is poor performance that is robust to experience, incentives, and market discipline.</p>`},
+
+  "open-loop":{label:"Mental-model flaw",kind:"bar",html:`
+    <p>Seeing the world as a one-way chain — action leads to consequence — with no recognition that the consequence loops back to change the conditions of the next action. Studies of real cognitive maps find almost no feedback in them; people reason in single-strand causal series and intuitive decision trees.</p>`},
+
+  "beer-game":{label:"Experiment",kind:"bar",html:`
+    <p>A simple production-distribution role-play in which each player manages one link of a supply chain. Even with constant customer demand, players generate large, costly oscillations — average costs roughly ten times optimal — driven by failure to account for the <span class="t bar" data-def="supply-line">supply line</span>. Tellingly, players usually blame the swings on imagined swings in demand.</p>`},
+
+  "supply-line":{label:"Why the Beer Game breaks",kind:"bar",html:`
+    <p>The orders that have been placed but not yet received — a <span class="t" data-def="stocks-flows">stock</span> in the pipeline. Facing a shortfall, people order enough to close the gap, forget the orders already coming, keep ordering during the delay, then get swamped when everything arrives at once. Ignoring the supply line is the archetypal <span class="t bar" data-def="mpf">misperception of feedback</span>.</p>`},
+
+  "cognitive-maps":{label:"Barrier · cognition",kind:"bar",html:`
+    <p>The first of two deep deficiencies: our maps of causal structure are vastly simpler than the systems they represent. They omit feedback, ignore <span class="t bar" data-def="time-delays">delays</span>, and lean on cues like proximity and similarity of cause and effect — cues that mislead badly when causes and effects are far apart. Related failures include being poor judges of correlation and committing the <span class="t bar" data-def="fae">fundamental attribution error</span>.</p>`},
+
+  "fae":{label:"Bias",kind:"bar",html:`
+    <p>The tendency to attribute others' behavior to their character rather than their situation. In system-dynamics terms this is a category error: the <em>same</em> decision rule produces different behavior as the system's state changes, so blaming personalities hides the role of structure — and diverts attention from the high-leverage points where redesigning the system would actually help.</p>`},
+
+  "inferences":{label:"Barrier · cognition",kind:"bar",html:`
+    <p>The second deep deficiency: even with a <em>perfect</em> map we can't reliably infer its dynamics, because that requires intuitively solving high-order nonlinear differential equations. The clean demonstration is exponential growth — people extrapolate it linearly and badly underestimate it, and more data, graphs, or math training don't fix it. Perfect maps without simulation still yield little insight.</p>`},
+
+  "bounded-rationality":{label:"Simon (1979, 1982)",kind:"loop",html:`
+    <p>The idea that human decision-making is constrained by hard limits on attention, memory, recall, information-processing, and time. For Sterman it explains <em>both</em> deep failures at once: bounded rationality caps how complex our <span class="t bar" data-def="cognitive-maps">cognitive maps</span> can be <em>and</em> caps our ability to <span class="t bar" data-def="inferences">run those maps forward</span> in the mind.</p>`},
+
+  "unscientific":{label:"Barrier · method",kind:"bar",html:`
+    <p>People reason poorly even as amateur scientists: too few rival hypotheses, weak control of confounds, susceptibility to framing, overconfidence, and dozens of catalogued biases. The failure most fatal to learning is <span class="t bar" data-def="confirmation">seeking confirmation instead of disconfirmation</span>, shown by the <span class="t bar" data-def="wason">Wason card task</span>. The good news is these "insight skills" can be trained.</p>`},
+
+  "confirmation":{label:"Bias",kind:"bar",html:`
+    <p>The habit of looking for evidence that fits current beliefs rather than evidence that could refute them. It is robust even to training in logic and statistics, and it slows the recognition of the anomalies that would trigger <span class="t" data-def="double-loop">double-loop learning</span>. Ozone-hole data being auto-rejected as "instrument error" is the paper's chilling real-world case.</p>`},
+
+  "wason":{label:"Wason & Johnson-Laird (1972)",kind:"bar",html:`
+    <p>Four cards show E, K, 4, 7; the rule is "if a card has a vowel, it has an even number on the back." Testing "if p then q" logically requires checking p and not-q — the E and the 7. Almost everyone picks E, or E and 4 (seeking confirmation); fewer than 4% get it right. A tidy demonstration of <span class="t bar" data-def="confirmation">confirmation bias</span> in pure form.</p>`},
+
+  "defensive":{label:"Barrier · groups",kind:"bar",html:`
+    <p>Social routines that protect us and thwart group learning even when individuals reason well: saving face, dressing up untested inferences as facts, and making the whole defensiveness undiscussable. When our <span class="t bar" data-def="espoused">espoused theories differ from our theories-in-use</span>, and when groups slide into <span class="t bar" data-def="groupthink">groupthink</span>, the team's mental models stay hidden, ill-formed, and untested.</p>`},
+
+  "espoused":{label:"Argyris & Schön",kind:"bar",html:`
+    <p>Our "espoused theory" is what we say we believe and do; our "theory-in-use" is what actually governs our behavior. The gap lets us appear open while quietly signaling we won't have our models challenged — which blocks the public testing that learning needs.</p>`},
+
+  "groupthink":{label:"Janis (1982)",kind:"bar",html:`
+    <p>The dynamic in which group members reinforce shared beliefs, suppress dissent, and seal themselves off from disconfirming views. It guarantees that the collective mental model goes untested — a group-level version of <span class="t bar" data-def="confirmation">confirmation-seeking</span>.</p>`},
+
+  "implementation":{label:"Barrier · action",kind:"bar",html:`
+    <p>Even a correct decision can be delayed and distorted as the organization acts on it — via local incentives, asymmetric information, and private agendas. This hurts twice: it damages performance, and it corrupts learning, because the team evaluating outcomes may not know the decision they thought they made was never the decision that got executed.</p>`},
+
+  /* ---- Evolution ---- */
+  "evolution":{label:"Counterargument",kind:"bar",html:`
+    <p>The claim (popular with some economists) that we needn't understand a system — <span class="t bar" data-def="selection">selection</span> of better-performing rules will drive us toward optimality regardless. It works only if variety is generated, better rules are rewarded, and the process is fast relative to change in the system. Dynamic complexity undermines all three, and evolution rewards whatever the <span class="t bar" data-def="fitness">fitness function</span> measures — which may be exactly the wrong thing.</p>`},
+
+  "selection":{label:"Evolutionary mechanism",kind:"bar",html:`
+    <p>Retaining and repeating the rules that perform best. It only improves things if performance differences are real and detectable. In slow, noisy, coevolving systems there's too little variation and too much confounding for selection to grip, so it ends up "operating on noise."</p>`},
+
+  "fitness":{label:"The deeper problem",kind:"bar",html:`
+    <p>Evolution optimizes whatever metric is used to judge success — and metrics encode values. Reward short-run results and you'll breed strategies that win this quarter while risking long-run ruin for everyone. Perverse incentives (fees earned up front on deals that later lose money) make it worse.</p>`},
+
+  "real-estate":{label:"The contrast case",kind:"bar",html:`
+    <p>Sterman's foil to the bicycle. Development lags run years, buildings last decades, controlled experiments are impossible, and everyone's actions feed back on everyone else's — so a developer sees maybe one or two cycles in a career and can't isolate cause from effect. A strong herd instinct suppresses variety ("better to be wrong with the crowd"), and <span class="t bar" data-def="selection">selection</span> can actually reward the speculators who worsen the bust. Same evolutionary logic as the bicycle; opposite result.</p>`},
+
+  /* ---- Prescription ---- */
+  "virtual-worlds":{label:"Schön's term",kind:"loop",html:`
+    <p>Formal models or "microworlds" — computer simulations, role-plays, or physical models — that add a second, faster learning loop alongside the real one. Their advantages: time and space compressed, actions repeatable, dangerous or unethical experiments made safe, and outcome feedback that is complete, immediate, and undistorted. Crucially they can be <em>open boxes</em> whose assumptions the learner can inspect and change.</p>`},
+
+  "pitfalls":{label:"Caveat",kind:"bar",html:`
+    <p>A virtual world enables good experiments but doesn't force them. "Trial and trial again" — tweak last strategy, run again, never reflect — is common in simulator workshops, and <span class="t bar" data-def="defensive">defensive routines and groupthink</span> follow people right into the lab. High dynamic complexity can also garble the "reflective conversation" even for skilled groups. So training in scientific method and disciplined protocols remain necessary.</p>`},
+
+  "simulation":{label:"Why it's essential",kind:"loop",html:`
+    <p>Sterman's strongest claim: eliciting mental models is necessary but far from sufficient, because our maps are <span class="t bar" data-def="inferences">too complex to run in the head</span> and too ambiguous to trust. Simulation is the only practical way to test whether a proposed structure actually generates the observed behavior. It also disciplines us — without the constraint of rigorous testing, models drift into unconscious bias or ideology. Intuition and "system archetypes" help, but can't replace it: no amount of physics intuition lets you predict a hurricane by feel.</p>`},
+
+  "group-modeling":{label:"Practice",kind:"loop",html:`
+    <p>Effective learning from models happens best — perhaps only — when the decision-makers help build the model: articulating the issue, setting the boundary and time horizon, and mapping causal structure themselves. This is where soft-OR elicitation tools (causal-loop diagrams, policy-structure diagrams, hexagon modeling) meet formal system dynamics. Participants must become <em>modelers</em>, not just players, to trust and learn from the model.</p>`}
+};
+
+/* ---------------- Interaction ---------------- */
+const LABELS = {loop:"Definition",bar:"Definition"};
+
+function depthOf(el){
+  let d=0,n=el;
+  while(n){ if(n.classList && n.classList.contains("panel")) d++; n=n.parentElement; }
+  return d; // 0 in body, 1 inside a first-level panel, ...
+}
+
+document.addEventListener("click",function(e){
+  const term=e.target.closest(".t");
+  if(!term) return;
+  e.stopPropagation();
+
+  const next=term.nextElementSibling;
+  if(next && next.classList.contains("panel") && next.__owner===term){
+    next.remove();
+    term.classList.remove("open");
+    return;
+  }
+
+  const key=term.dataset.def;
+  const def=DEFS[key];
+  if(!def){ return; }
+
+  const panel=document.createElement("div");
+  panel.className="panel"+(def.kind==="bar"?" bar":"");
+  const d=depthOf(term)+1;
+  panel.setAttribute("data-depth",d);
+  panel.__owner=term;
+  panel.innerHTML='<span class="plabel">'+(def.label||LABELS[def.kind])+'</span>'+def.html;
+
+  term.insertAdjacentElement("afterend",panel);
+  term.classList.add("open");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+});
+</script>
+</body>
+</html>

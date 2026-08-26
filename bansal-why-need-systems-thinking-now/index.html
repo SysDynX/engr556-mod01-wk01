@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bansal &amp; Birkinshaw (2025) — Why You Need Systems Thinking Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f5f3;
+    --ink:#1b2430;
+    --ink-soft:#48586a;
+    --rule:#d5dad6;
+    --loop:#0d7d6f;
+    --loop-tint:#e3f0ed;
+    --barrier:#b0492b;
+    --barrier-tint:#f3e5df;
+    --panel-bg:#ffffff;
+    --shadow:0 1px 2px rgba(27,36,48,.06),0 6px 22px rgba(27,36,48,.07);
+    --maxw:720px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.62;
+    padding:0 20px 120px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  header{padding:64px 0 34px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+  .eyebrow{
+    font-family:"Space Grotesk",sans-serif;font-size:12.5px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--loop);
+    display:flex;align-items:center;gap:10px;margin-bottom:20px;
+  }
+  .loopmark{width:26px;height:26px;flex:none}
+  .loopmark circle{fill:none;stroke:var(--loop);stroke-width:2}
+  .loopmark path{fill:var(--loop)}
+  h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:clamp(29px,5.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;
+  }
+  .byline{color:var(--ink-soft);font-size:17px;margin:0 0 4px}
+  .byline b{color:var(--ink);font-weight:600}
+  .cite{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft)}
+  .howto{
+    font-family:"Space Grotesk",sans-serif;font-size:14px;line-height:1.5;
+    background:var(--loop-tint);color:var(--ink);border-radius:10px;
+    padding:14px 16px;margin:26px 0 0;display:flex;gap:11px;align-items:flex-start;
+  }
+  .howto svg{flex:none;margin-top:2px}
+  section{margin-top:44px}
+  h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:23px;
+    letter-spacing:-.01em;margin:0 0 4px;display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .num{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--loop);flex:none}
+  h2.bar .num{color:var(--barrier)}
+  .lede{color:var(--ink-soft);font-size:16px;margin:2px 0 18px;font-style:italic}
+  p{margin:0 0 17px}
+  .t{
+    color:var(--ink);text-decoration:underline;text-decoration-color:var(--loop);
+    text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;
+    transition:background .15s;border-radius:3px;
+  }
+  .t:hover{background:var(--loop-tint)}
+  .t.bar{text-decoration-color:var(--barrier)}
+  .t.bar:hover{background:var(--barrier-tint)}
+  .t.open{background:var(--loop-tint)}
+  .t.bar.open{background:var(--barrier-tint)}
+  .t::after{
+    content:"";display:inline-block;width:0;height:0;margin-left:3px;
+    border-left:3.5px solid transparent;border-right:3.5px solid transparent;
+    border-top:4.5px solid var(--loop);vertical-align:middle;
+    transform:translateY(-1px);transition:transform .18s;
+  }
+  .t.bar::after{border-top-color:var(--barrier)}
+  .t.open::after{transform:translateY(-1px) rotate(180deg)}
+  .panel{
+    display:block;background:var(--panel-bg);border-left:3px solid var(--loop);
+    border-radius:0 8px 8px 0;box-shadow:var(--shadow);padding:13px 17px 14px;
+    margin:11px 0 15px;font-size:16.5px;line-height:1.55;animation:pop .2s ease;
+  }
+  .panel.bar{border-left-color:var(--barrier)}
+  .panel .plabel{
+    font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--loop);
+    display:block;margin-bottom:5px;
+  }
+  .panel.bar .plabel{color:var(--barrier)}
+  .panel p{margin:0 0 10px}
+  .panel p:last-child{margin-bottom:0}
+  .panel[data-depth="2"]{margin-left:16px;background:#fcfcfb}
+  .panel[data-depth="3"]{margin-left:30px;background:#faf9f7}
+  .panel[data-depth="4"]{margin-left:42px;background:#f7f6f4}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.panel{animation:none}.t::after{transition:none}}
+  .takeaways{list-style:none;padding:0;margin:6px 0 0;counter-reset:tk}
+  .takeaways li{
+    padding:13px 0 13px 34px;border-top:1px solid var(--rule);position:relative;font-size:17.5px;
+  }
+  .takeaways li:last-child{border-bottom:1px solid var(--rule)}
+  .takeaways li::before{
+    content:counter(tk,decimal-leading-zero);counter-increment:tk;position:absolute;left:0;top:15px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--loop);font-weight:500;
+  }
+  footer{
+    margin-top:52px;padding-top:22px;border-top:1px solid var(--rule);
+    font-size:14px;color:var(--ink-soft);font-family:"Space Grotesk",sans-serif;line-height:1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">
+      <svg class="loopmark" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="9"/>
+        <path d="M13 1 l5 5 -5 3 z"/>
+      </svg>
+      System Dynamics I · Reading Guide
+    </div>
+    <h1>Why You Need Systems Thinking Now</h1>
+    <p class="byline"><b>Tima Bansal &amp; Julian Birkinshaw</b> — a working summary for graduate study</p>
+    <p class="cite">Harvard Business Review, September–October 2025</p>
+
+    <div class="howto">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="8" stroke="#0d7d6f" stroke-width="1.5"/>
+        <path d="M9 5v.5M9 8v5" stroke="#0d7d6f" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>Tap any <span style="text-decoration:underline;text-decoration-color:var(--loop);text-underline-offset:2px">underlined term</span> to open its definition. Definitions contain their own linked terms — open those to go a level deeper. Tap again to close.</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">§</span> The core argument</h2>
+    <p class="lede">Two popular ways to innovate keep producing side effects; a third, older way is built to avoid them.</p>
+    <p>
+      Bansal and Birkinshaw start from a discomfort every innovator should feel: the very methods we celebrate keep generating harm we didn't intend. Plastics, fracking, and credit default swaps all solved something and broke something else. Their diagnosis is that the two dominant innovation playbooks —
+      <span class="t" data-def="breakthrough">breakthrough thinking</span> and
+      <span class="t" data-def="design">design thinking</span> — are structurally blind to the
+      <span class="t" data-def="ripple">ripple effects</span> an innovation sets off across an interconnected system. The remedy they propose is
+      <span class="t" data-def="systems-thinking">systems thinking</span>: zoom out to understand the whole system <em>before</em> zooming in to solve. Their twist, and the reason the piece exists, is a practical one — systems thinking has a reputation for being too slow and complicated to use, so they offer a
+      <span class="t" data-def="streamlined">streamlined, four-step version</span> meant to be usable without modeling everything.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">§</span> Three modes of innovation</h2>
+    <p class="lede">The authors' central framing — three ways to attack a problem, each cutting the same knot differently.</p>
+    <p>
+      Their organizing metaphor is the Gordian knot of a complex problem, and each mode handles it differently.
+      <span class="t" data-def="breakthrough">Breakthrough thinking</span> slices straight through the knot — the "move fast and break things" model that ignores existing relationships, norms, and laws to ship something 10x better.
+      <span class="t" data-def="design">Design thinking</span> instead grabs a single strand of the knot — the user — and optimizes obsessively for their experience, ignoring the rest.
+      <span class="t" data-def="systems-thinking">Systems thinking</span> refuses to cut or pull any one strand; it studies how the whole knot is tied first. That patience is its strength and its curse: it yields
+      <span class="t" data-def="counterintuitive">counterintuitive, nonobvious solutions</span>, but it's slower, so in practice it's the least-used of the three — and the traditional version risks being
+      <span class="t bar" data-def="modeling-trap">overtaken while it's still mapping the system</span>.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="bar"><span class="num">!</span> Why the fast methods backfire</h2>
+    <p class="lede">Not a knock on breakthrough or design thinking — a claim about where they break.</p>
+    <p>
+      The authors are careful not to dismiss the fast methods; both have real track records. Their point is about <em>fit</em>. Breakthrough and design thinking excel on
+      <span class="t" data-def="bounded">clearly bounded problems</span> — getting a rocket into space, delighting a specific user. But turned loose on
+      <span class="t bar" data-def="wicked">wicked problems</span> — sustainability, healthcare, education — they impose economic and social costs precisely because they optimize a part while ignoring the connected whole. Google's rise trampled privacy law; Uber's convenience gutted taxi livelihoods; Airbnb solved for hosts and guests while burdening neighborhoods. Each is a
+      <span class="t" data-def="ripple">ripple effect</span> the method wasn't built to see. The more complex the ecosystem, the more likely the clever local fix creates a bigger distributed mess.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">§</span> The streamlined approach: four steps</h2>
+    <p class="lede">The article's practical payload — systems thinking you can actually run without modeling everything.</p>
+    <p>
+      Their key concession is that you don't need to precisely model a
+      <span class="t" data-def="complex-adaptive">complex adaptive system</span> to benefit from thinking in systems. You need a general grasp of its critical patterns and a willingness to experiment. Four steps carry the method.
+    </p>
+    <p>
+      First, <span class="t" data-def="north-star">define your desired future state</span> — a "North Star" framed around the fundamental <em>role</em> your organization plays in its system, not the products it happens to sell today. Second,
+      <span class="t" data-def="reframe">frame the problem, reframe it, and repeat</span> — accept that a complex problem has no single correct definition, and iterate the framing until it connects to what your ecosystem partners actually care about. Third,
+      <span class="t" data-def="flows">focus on flows and relationships, not products or services</span> — often the highest-leverage change is adding or removing friction between actors, with no new product at all. Fourth,
+      <span class="t" data-def="nudge">nudge your way forward</span> — favor an "ecology of actions," small experiments that reveal the system and move it toward a tipping point, over the moon-shot or silver bullet.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">§</span> Reading it in a System Dynamics course</h2>
+    <p class="lede">Where this fits — and where it productively collides with Sterman.</p>
+    <ul class="takeaways">
+      <li>It's a plain-language on-ramp to systems thinking for a management audience: the three-modes framing and the traffic-congestion example are excellent teaching devices for what "zooming out" buys you.</li>
+      <li>The genuinely useful tension for this course: Bansal &amp; Birkinshaw argue you <em>don't</em> need to precisely model the system — <span class="t" data-def="sterman-clash">Sterman argues nearly the opposite</span>. Holding both readings together is the real lesson.</li>
+      <li>Every example (Maple Leaf, Guelph, Co-operators, CSA) is a qualitative, workshop-style intervention. Ask: which of these would Sterman say still needs simulation to trust — and which are simple enough that a causal map suffices?</li>
+      <li>"Focus on flows and relationships" is stock-and-flow intuition in business dress — a nice bridge to the formal vocabulary you'll build later in the course.</li>
+      <li>The reframing step (climate change → soil health) is double-loop learning in action: the solution came from changing how the problem was framed, not from a better answer to the original question.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Interactive reading guide generated from Bansal, T. &amp; Birkinshaw, J. (2025), “Why You Need Systems Thinking Now,” <i>Harvard Business Review</i>, Sept–Oct 2025. Summary and definitions are paraphrase for study use; consult the original for quotation.
+  </footer>
+
+</div>
+
+<script>
+const DEFS = {
+  "systems-thinking":{label:"Concept",kind:"loop",html:`
+    <p>An approach that starts by zooming out to understand the whole system an innovation will live in — the network of people, products, finances, and data — before zooming in to act. Its hallmark is producing <span class="t" data-def="counterintuitive">nonobvious solutions</span> and avoiding the side effects that come from optimizing one part in isolation. Rooted in the work of Ludwig von Bertalanffy, <span class="t" data-def="forrester">Jay Forrester</span>, and popularized by Peter Senge's <em>The Fifth Discipline</em>.</p>`},
+
+  "breakthrough":{label:"Mode 1 of 3",kind:"loop",html:`
+    <p>The 10x, winner-takes-all model — "move fast and break things." An innovator armed with new technology drives through existing relationships, norms, and even laws to build a better product, slicing the <span class="t" data-def="gordian">Gordian knot</span> rather than untying it. Superb for <span class="t" data-def="bounded">bounded problems</span> (a rocket launch); damaging on <span class="t bar" data-def="wicked">wicked</span> ones, where it leaves collateral damage (Google and privacy, Uber and taxi drivers).</p>`},
+
+  "design":{label:"Mode 2 of 3",kind:"loop",html:`
+    <p>Popularized in the 1990s by firms like IDEO. It tames complexity by focusing on one actor — the user — studying them, empathizing, uncovering unarticulated needs, and reshaping the product around them. In knot terms, it grabs a single strand (the user) and ignores the rest. Powerful, but the tight user focus creates <span class="t bar" data-def="knock-on">knock-on problems</span> for everyone else (Airbnb solved for hosts and guests, burdened neighborhoods).</p>`},
+
+  "gordian":{label:"The governing metaphor",kind:"loop",html:`
+    <p>The tangled knot of a complex problem. The three modes are distinguished by how they treat it: breakthrough thinking <em>cuts</em> through it, design thinking pulls <em>one strand</em>, and systems thinking studies <em>how the whole knot is tied</em> before touching it.</p>`},
+
+  "ripple":{label:"The core problem",kind:"loop",html:`
+    <p>Side effects that travel through an interconnected system when you change one part of it. The authors' running theme: plastics, fracking, and credit default swaps each solved a local problem and triggered distant harm. Fast innovation methods are structurally blind to ripples because they optimize a part, not the whole.</p>`},
+
+  "counterintuitive":{label:"What systems thinking yields",kind:"loop",html:`
+    <p>Solutions that look wrong until you trace the whole loop. Their example: to fix traffic congestion, a systems thinker might <em>slow traffic further</em> while boosting public transit — because making driving easier is a <span class="t bar" data-def="perverse">perverse incentive</span> that induces more driving. Short-term worse, long-term better.</p>`},
+
+  "perverse":{label:"Feedback trap",kind:"bar",html:`
+    <p>An incentive that produces the opposite of what's intended once the system responds. Widening roads to cut congestion invites more cars ("induced demand"), so the relief is temporary and the underlying loop is reinforced. Spotting these requires seeing the feedback, not just the immediate fix.</p>`},
+
+  "modeling-trap":{label:"Why systems thinking is rare",kind:"bar",html:`
+    <p>In its traditional form, systems thinking demands mapping <em>all</em> the flows, interactions, and <span class="t" data-def="feedback">feedback loops</span> first — daunting, sometimes futile in a fast-changing world, and slow enough that a breakthrough or design thinker ships something while you're still drawing the diagram. This reputation is exactly what the authors' <span class="t" data-def="streamlined">streamlined approach</span> tries to fix.</p>`},
+
+  "feedback":{label:"Core concept",kind:"loop",html:`
+    <p>A loop in which an effect circles back to influence its own cause. The article's cleanest instance: climate change degrades soil, and degraded soil captures less carbon, which worsens climate change — a self-reinforcing vicious loop. Seeing these loops is what distinguishes systems thinking from linear cause-and-effect reasoning.</p>`},
+
+  "bounded":{label:"Where fast methods win",kind:"loop",html:`
+    <p>A problem that's clearly defined and self-contained — getting a rocket into space, delighting a specific user. Breakthrough and design thinking excel here. The trouble starts when the same methods are aimed at <span class="t bar" data-def="wicked">wicked problems</span> whose boundaries won't hold still.</p>`},
+
+  "wicked":{label:"Where fast methods fail",kind:"bar",html:`
+    <p>Problems that constantly change, resist clean definition, and force difficult trade-offs among many stakeholders — sustainability, healthcare, education. The more complex the ecosystem around the problem, the more likely a clever local solution imposes distributed economic and social costs. Wicked problems are where systems thinking earns its keep.</p>`},
+
+  "knock-on":{label:"Design thinking's blind spot",kind:"bar",html:`
+    <p>Harm to parties outside the user the design was optimized for. Airbnb delighted hosts and travelers while creating housing and nuisance problems for the communities around them — a predictable result of focusing on one strand of the knot and ignoring the others.</p>`},
+
+  "forrester":{label:"Intellectual lineage",kind:"loop",html:`
+    <p>Jay Forrester, the MIT computer scientist who founded system dynamics — the formal, feedback-and-simulation discipline underneath this course. The article name-checks him (alongside biologist von Bertalanffy and popularizer Peter Senge) as a root of systems thinking, though it advocates a lighter-weight practice than Forrester's modeling tradition.</p>`},
+
+  "streamlined":{label:"The article's contribution",kind:"loop",html:`
+    <p>The authors' answer to "systems thinking is too slow": you don't need to precisely model a <span class="t" data-def="complex-adaptive">complex adaptive system</span>. Grasp its critical patterns, then run small collaborative experiments. Four steps — <span class="t" data-def="north-star">define the future state</span>, <span class="t" data-def="reframe">reframe iteratively</span>, <span class="t" data-def="flows">change flows and relationships</span>, and <span class="t" data-def="nudge">nudge forward</span> — drawn from their work with 30+ companies at Innovation North (Ivey Business School).</p>`},
+
+  "complex-adaptive":{label:"What you needn't fully model",kind:"loop",html:`
+    <p>A system of many interacting agents whose collective behavior shifts and adapts over time, so no fixed model stays accurate for long. The authors argue this is precisely why chasing a perfect model is futile — better to understand the patterns and experiment. (This is the exact claim <span class="t bar" data-def="sterman-clash">Sterman contests</span>.)</p>`},
+
+  "north-star":{label:"Step 1",kind:"loop",html:`
+    <p>Define the desired future state as the fundamental <em>role</em> your organization plays in its system, not the product it sells. Maple Leaf Foods reframed itself from "meat processor" to "most sustainable protein company on Earth," which repositioned it for insect and plant proteins and future regulation. The logic echoes <span class="t" data-def="myopia">Marketing Myopia</span>.</p>`},
+
+  "myopia":{label:"Levitt, 1960",kind:"loop",html:`
+    <p>Ted Levitt's classic HBR argument that railways declined because they defined themselves as "railway companies" rather than "transportation companies." Define yourself by your role in the system, not your current product, and you can adapt when the system shifts. The intellectual backbone of the North Star step.</p>`},
+
+  "reframe":{label:"Step 2",kind:"loop",html:`
+    <p>A complex problem has no single right definition, so reframe it iteratively until it connects to what your ecosystem partners actually experience. Advising the University of Guelph, the authors reframed "climate change" (which farmers found abstract) as "soil health" (central to farmers' daily reality) — the same underlying <span class="t" data-def="feedback">feedback loop</span>, a framing people would act on. This is double-loop learning: the win came from changing the question.</p>`},
+
+  "flows":{label:"Step 3",kind:"loop",html:`
+    <p>An innovation needn't be a new product — changing the <span class="t" data-def="friction">flows and relationships</span> between actors can be just as powerful. The insurer Co-operators created no new product; it introduced "drying in place" and sustainable-vendor selection to disrupt the flow of debris to landfills and improve the flow of restored materials back into homes. This is stock-and-flow thinking in business language.</p>`},
+
+  "friction":{label:"The lever",kind:"loop",html:`
+    <p>Reducing friction speeds a flow up; adding friction slows one down. Systems-thinking interventions often work by adjusting friction between actors rather than inventing anything — e.g., making the sustainable choice the easy default in a vendor-selection process, so behavior shifts without a mandate.</p>`},
+
+  "nudge":{label:"Step 4",kind:"loop",html:`
+    <p>Favor an "ecology of actions" — small nudges and experiments that reveal the system and push it toward a tipping point — over the moon shot, silver bullet, or killer app that so often creates <span class="t" data-def="ripple">ripple effects</span>. With the CSA Group's circular-building work, the authors recommended pilot projects and a "coalition of the willing" rather than one grand new standard, letting each success recruit the next.</p>`},
+
+  "sterman-clash":{label:"Tension with the other reading",kind:"bar",html:`
+    <p>Sterman (1994) argues that human intuition about dynamics is <em>systematically</em> wrong, so qualitative maps and workshops are necessary but never sufficient — only formal simulation can reliably test a dynamic hypothesis. Bansal &amp; Birkinshaw argue you can skip precise modeling and experiment your way forward. Both can't be fully right; deciding when each applies — how much dynamic complexity tips you from "nudge and observe" into "you must simulate" — is the sharp question this pairing sets up for the course.</p>`}
+};
+
+function depthOf(el){let d=0,n=el;while(n){if(n.classList&&n.classList.contains("panel"))d++;n=n.parentElement;}return d;}
+document.addEventListener("click",function(e){
+  const term=e.target.closest(".t");
+  if(!term)return;
+  e.stopPropagation();
+  const next=term.nextElementSibling;
+  if(next&&next.classList.contains("panel")&&next.__owner===term){next.remove();term.classList.remove("open");return;}
+  const def=DEFS[term.dataset.def];
+  if(!def)return;
+  const panel=document.createElement("div");
+  panel.className="panel"+(def.kind==="bar"?" bar":"");
+  panel.setAttribute("data-depth",depthOf(term)+1);
+  panel.__owner=term;
+  panel.innerHTML='<span class="plabel">'+(def.label||"Definition")+'</span>'+def.html;
+  term.insertAdjacentElement("afterend",panel);
+  term.classList.add("open");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){panel.scrollIntoView({behavior:"smooth",block:"nearest"});}
+});
+</script>
+</body>
+</html>
