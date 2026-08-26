@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Summary — Introducing Systems Thinking Early</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --field:#172220;
+    --paper:#F2ECDE;
+    --ink:#242A20;
+    --ink-soft:#5C6151;
+    --rule:#D9D0BA;
+    --amber:#A9640F;
+    --amber-tint:rgba(169,100,15,0.09);
+    --teal:#2C6B5C;
+    --teal-tint:rgba(44,107,92,0.10);
+    --slate:#4A5A6B;
+    --slate-tint:rgba(74,90,107,0.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--field);
+    color:var(--ink);
+    font-family:'Spectral',Georgia,'Times New Roman',serif;
+    line-height:1.62;
+    padding:clamp(14px,4vw,48px) clamp(10px,4vw,40px);
+  }
+  .sheet{
+    max-width:760px;
+    margin:0 auto;
+    background:var(--paper);
+    border:1px solid #0c1210;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+    padding:clamp(24px,5vw,60px);
+  }
+
+  /* Masthead */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.7rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+    margin-bottom:26px;
+  }
+  h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.005em;
+    line-height:1.02;
+    font-size:clamp(2.05rem,7vw,3.35rem);
+    margin:0 0 .35rem;
+    color:#1a2018;
+  }
+  .byline{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.74rem;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+    margin:0 0 22px;
+  }
+  .hint{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.02em;
+    color:var(--ink-soft);
+    background:var(--amber-tint);
+    border-left:3px solid var(--amber);
+    padding:9px 12px;
+    margin:0 0 34px;
+    line-height:1.5;
+  }
+  .hint b{color:var(--amber);font-weight:500}
+
+  section{margin:0 0 30px}
+  h2{
+    font-family:'Oswald',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:.09em;
+    font-size:.98rem;
+    color:var(--ink);
+    display:flex;align-items:baseline;gap:12px;
+    margin:0 0 12px;
+  }
+  h2 .no{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    color:var(--amber);
+    letter-spacing:.05em;
+    font-weight:500;
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--rule);align-self:center}
+  p{margin:0 0 14px;font-size:1.035rem}
+  .bluf{
+    font-size:1.14rem;
+    line-height:1.55;
+  }
+  .bluf strong{color:#1a2018}
+
+  /* Interactive terms */
+  .term{
+    color:var(--amber);
+    cursor:pointer;
+    border-bottom:1.6px dotted var(--amber);
+    font-weight:500;
+    padding-bottom:.5px;
+    transition:background .15s ease;
+    border-radius:2px;
+  }
+  .term:hover{background:var(--amber-tint)}
+  .term:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .term::after{
+    content:"›";
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78em;
+    margin-left:2px;
+    display:inline-block;
+    transition:transform .18s ease;
+    color:var(--amber);
+  }
+  .term.is-open{background:var(--amber-tint)}
+  .term.is-open::after{transform:rotate(90deg)}
+
+  .def{
+    display:none;
+    font-family:'Spectral',serif;
+    font-size:.95em;
+    line-height:1.55;
+    color:var(--ink);
+    margin:.5rem 0 .7rem;
+    padding:.62rem .9rem;
+    border-left:3px solid var(--amber);
+    background:var(--amber-tint);
+    border-radius:0 5px 5px 0;
+  }
+  .term.is-open>.def{display:block}
+  .def cite{color:var(--ink-soft);font-style:italic}
+  .def .def{border-left-color:var(--teal);background:var(--teal-tint)}
+  .def .def .term{color:var(--teal);border-bottom-color:var(--teal)}
+  .def .def .term::after{color:var(--teal)}
+  .def .def .term:hover,.def .def .term.is-open{background:var(--teal-tint)}
+  .def .def .def{border-left-color:var(--slate);background:var(--slate-tint)}
+  .def .def .def .term{color:var(--slate);border-bottom-color:var(--slate)}
+  .def .def .def .term::after{color:var(--slate)}
+
+  .costs{list-style:none;padding:0;margin:6px 0 0}
+  .costs li{
+    position:relative;padding:0 0 10px 20px;font-size:1.01rem;
+  }
+  .costs li::before{
+    content:"▸";position:absolute;left:0;top:0;color:var(--amber);
+  }
+
+  footer{
+    margin-top:36px;padding-top:16px;border-top:2px solid var(--ink);
+    font-family:'JetBrains Mono',monospace;font-size:.66rem;
+    color:var(--ink-soft);letter-spacing:.03em;line-height:1.6;
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<article class="sheet">
+
+  <div class="eyebrow">
+    <span>NCO Journal · July 2026</span>
+    <span>Executive Summary</span>
+  </div>
+
+  <h1>Introducing Systems Thinking Early</h1>
+  <p class="byline">Sgt. Maj. Liela Shadmani, Ph.D. — Sergeants Major Course</p>
+
+  <p class="hint">Interactive brief. Tap any <b>underlined term ›</b> to open a definition. Terms inside definitions open further, nested and color-shifted to show the deeper level. Tap again to close.</p>
+
+  <section>
+    <h2><span class="no">01</span> Bottom line</h2>
+    <p class="bluf">The Army teaches leaders <strong>what to do</strong> superbly, but is inconsistent at teaching them <strong>how to think</strong> when a problem crosses lanes. Its failure to deliberately teach <span class="term">systems thinking<span class="def">The ability to see how interdependent parts of an organization interact over time — through <span class="term">feedback loops<span class="def">Chains of cause and effect that circle back on themselves, so an action eventually reshapes the very conditions that produced it. A decision doesn't land once; the system answers it.</span></span>, <span class="term">delays<span class="def">The gap in time between an action and its visible effect. Because consequences arrive late, leaders routinely misjudge what actually caused the problem in front of them.</span></span>, and <span class="term">unintended consequences<span class="def">Effects a decision produces beyond the one it was aimed at — often in another section or echelon, and often exactly the ones that generate friction downstream.</span></span> — rather than treating each task as an isolated checkbox. <cite>Sterman (2018); Senge (2006).</cite></span></span> early — starting at the <span class="term">Basic Leader Course<span class="def">The Army's first formal leadership school for newly promoted <span class="term">NCOs<span class="def">Noncommissioned officers — the enlisted leaders, corporal through sergeant major, who run the Army's day-to-day training and operations.</span></span>, governed by Army Regulation 350-1. It is world-class at building leaders who lead teams, enforce standards, and execute — but it does not deliberately develop systems thinking.</span></span> — produces real, recurring costs and delays every leader's ability to operate at the organizational level.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span> The problem: trained to do, not to think</h2>
+    <p>The article opens with a familiar scene: an operations section and a logistics section each build a training schedule in isolation, then discover they have published conflicting guidance and burned weeks of planning. Nobody slacked; the <span class="term">system<span class="def">The web of sections, echelons, and standing processes a unit runs on. When it isn't visible to the people inside it, coordinated work quietly turns into duplicated work.</span></span> failed them because nobody taught them to see it. That is a curriculum failure, not a leadership failure.</p>
+    <p>Because no course treats this development as a priority until the senior ranks, leaders arrive at battalion-level responsibility carrying a <span class="term">direct-level brain<span class="def">The mindset of doing — owning a task, driving it to completion, personally resolving friction. Exactly right for a junior leader, but a liability once carried unchanged into jobs that require aligning others across <span class="term">echelons<span class="def">The stacked levels of Army organization — squad, platoon, company, battalion, brigade. A choice made at one echelon ripples into all the others.</span></span>.</span></span> into <span class="term">organizational-level jobs<span class="def">Roles where a leader no longer executes the work but operates between the executing elements, creating the shared understanding that lets sections act coherently. Here, value comes from alignment, not from personal output.</span></span>. Senge calls the underlying habit <span class="term">fixation on events<span class="def">One of Senge's seven "organizational learning disabilities": training people to react to immediate events instead of understanding the systems producing them — which guarantees they meet the same problem indefinitely. <cite>From <span class="term">The Fifth Discipline<span class="def">Peter Senge's 2006 book, which named systems thinking "the discipline of seeing wholes" and defined the learning organization this article builds its case on.</span></span>.</cite></span></span>.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span> The cost is measurable, not abstract</h2>
+    <p>This is not a theoretical debate. A <span class="term">2019 RAND study<span class="def">Saum-Manning et al. (2019) documented that Army company leaders spend large portions of their duty time on administrative friction disconnected from readiness — and that when senior leaders micromanage execution, subordinates lose the room to develop their own judgment. A documented cost, not a hypothesis.</span></span> found company leaders losing significant duty time to self-generated administrative friction. The waste shows up as duplicated effort, redundant taskings, conflicting guidance, and logistics plans disconnected from operations plans — the predictable output of leaders thinking in straight lines inside systems that don't move in straight lines.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">04</span> Learned too late</h2>
+    <p>By the time systems thinking lands — usually at the <span class="term">Sergeants Major Course<span class="def">The senior enlisted school where, under today's sequencing, many leaders first genuinely meet systems thinking — 15 to 20 years into a career, after direct-level habits have hardened.</span></span> — students stare at a <span class="term">causal loop diagram<span class="def">A diagram mapping how variables in a system reinforce or balance each other through feedback. In class it is often the moment a veteran NCO realizes years of "double work" were a system problem, not bad luck.</span></span> and recognize years of avoidable double work. One master sergeant's question — is it too late? — is the article's emotional center. The answer: no, but harder than it needed to be, because <span class="term">mental models<span class="def">Senge's term for the deeply held internal pictures of how the world works that govern how a leader reads a situation and chooses a move. Left unexamined for a decade, they stop shaping behavior visibly and simply become invisible to the person carrying them.</span></span> left unexamined for a decade become invisible to the person carrying them.</p>
+    <p>The same gap makes <span class="term">Army Design Methodology<span class="def">The Army's approach to framing complex problems before solving them. It only works on a systems thinking foundation; without one, its tools collapse into box-checking. ADM exists to handle <span class="term">wicked problems<span class="def">Problems that resist standardized solutions and must be reframed before any answer is useful. <cite>Rittel & Webber (1973).</cite></span></span> — the messy, cross-cutting ones a single lane can't contain.</span></span> performative: the rich picture becomes a drawing exercise, the causal loop becomes a box-and-arrow product, and nothing changes.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">05</span> The fix: seed early, reinforce everywhere</h2>
+    <p>The recommendation isn't a new elective block — it's proper sequencing across the whole <span class="term">leader development continuum<span class="def">The full ladder of NCO schools. The fix is to plant systems thinking at the bottom and reinforce it at every rung, rather than saving it for the top.</span></span>. At BLC, the goal is one foundational idea: every action exists within a system and produces effects beyond what you immediately see. Mid-career courses apply it to staff functions; the senior courses then use it as an operating lens for <span class="term">organizational diagnosis<span class="def">Reading a unit as a system to find where friction is actually generated — the core of <span class="term">sense-making<span class="def">The central organizational-leader function: helping a unit grasp what's happening and what it means, so the staff acts coherently rather than at cross-purposes. <cite>Weick et al. (2005).</cite></span></span> and of <span class="term">team learning<span class="def">Senge's discipline of groups building intelligence greater than the sum of members. A staff without shared mental models doesn't multiply capability — it divides it.</span></span>.</span></span>, not a concept met for the first time.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">06</span> Why it matters</h2>
+    <p>The Army doesn't lack capable leaders; it trains them for precision in linear environments and then sends them into systems that don't behave linearly. That capability gap has a personal and organizational cost:</p>
+    <ul class="costs">
+      <li>Redundant taskings and consumed logistics that synchronization would have prevented.</li>
+      <li>ADM products that look technically correct but generate no real understanding.</li>
+      <li>Staff meetings that burn hours while the plan fails at the seams nobody could see.</li>
+      <li>Senior students asking whether it's too late to learn the thing that would have reshaped their last 20 years.</li>
+    </ul>
+    <p style="margin-top:14px">Introducing systems thinking early doesn't weaken discipline or execution — it strengthens both. The Army already owns the frameworks (ADM, mission command, MDMP); what's missing is the cognitive foundation those frameworks need, and it belongs at BLC, reinforced at every course after.</p>
+  </section>
+
+  <footer>
+    Source: Shadmani, L. (2026). "Introducing Systems Thinking Early." NCO Journal, July 2026.<br>
+    Interactive executive summary · tap terms to explore · definitions nest by color: <span style="color:var(--amber)">amber</span> → <span style="color:var(--teal)">teal</span> → <span style="color:var(--slate)">slate</span>.
+  </footer>
+</article>
+
+<script>
+  (function(){
+    var terms=document.querySelectorAll('.term');
+    terms.forEach(function(t){
+      t.setAttribute('role','button');
+      t.setAttribute('tabindex','0');
+      t.setAttribute('aria-expanded','false');
+    });
+    function toggle(t){
+      var open=t.classList.toggle('is-open');
+      t.setAttribute('aria-expanded',open?'true':'false');
+    }
+    document.addEventListener('click',function(e){
+      var t=e.target.closest('.term');
+      if(!t)return;
+      e.stopPropagation();
+      toggle(t);
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Enter'&&e.key!==' ')return;
+      var t=e.target.closest('.term');
+      if(!t)return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggle(t);
+    });
+  })();
+</script>
+</body>
+</html>
